@@ -43,6 +43,10 @@ set(CORE_SOURCES
     # Basic instance manipulation tasks (derived from InstanceTask)
     InstanceCreationTask.h
     InstanceCreationTask.cpp
+    lce/LCEInstance.h
+    lce/LCEInstance.cpp
+    lce/LCEInstanceCreationTask.h
+    lce/LCEInstanceCreationTask.cpp
     InstanceCopyPrefs.h
     InstanceCopyPrefs.cpp
     InstanceCopyTask.h
@@ -147,8 +151,8 @@ set(NET_SOURCES
     net/NetRequest.cpp
     net/NetRequest.h
 
-    PineconeNetworkCheck.cpp
-    PineconeNetworkCheck.h
+    VireoNetworkCheck.cpp
+    VireoNetworkCheck.h
     net/flame/FetchFlameAPIKey.cpp
     net/flame/FetchFlameAPIKey.h
 )
@@ -941,6 +945,8 @@ SET(LAUNCHER_SOURCES
     ui/pages/instance/LogPage.cpp
     ui/pages/instance/LogPage.h
     ui/pages/instance/InstanceSettingsPage.h
+    ui/pages/instance/LCEInstanceSettingsPage.cpp
+    ui/pages/instance/LCEInstanceSettingsPage.h
     ui/pages/instance/ScreenshotsPage.cpp
     ui/pages/instance/ScreenshotsPage.h
     ui/pages/instance/OtherLogsPage.cpp
@@ -975,6 +981,8 @@ SET(LAUNCHER_SOURCES
     ui/pages/global/APIPage.h
 
     # GUI - platform pages
+    ui/pages/modplatform/LCEPage.cpp
+    ui/pages/modplatform/LCEPage.h
     ui/pages/modplatform/CustomPage.cpp
     ui/pages/modplatform/CustomPage.h
 

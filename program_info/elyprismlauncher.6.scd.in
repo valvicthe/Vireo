@@ -13,10 +13,10 @@
 
 # DESCRIPTION
 
-PineconeMC is a fork of Prism Launcher, a custom launcher for Minecraft that allows you to easily manage
+Vireo is a fork of Prism Launcher, a custom launcher for Minecraft that allows you to easily manage
 multiple installations of Minecraft at once, with integrated support for Ely.by accounts & skin system.
 
-PineconeMC is not endorsed by Prism Launcher or Ely.by.
+Vireo is not endorsed by Prism Launcher or Ely.by.
 
 # OPTIONS
 
@@ -75,7 +75,7 @@ variables, besides other common Qt variables:
 
 GitHub: @Launcher_Git@
 
-Main website: https://@Launcher_Domain@
+Main website: https://github.com/valvicthe/Vireo
 
 # AUTHORS
 

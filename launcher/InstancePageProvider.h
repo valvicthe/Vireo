@@ -1,9 +1,11 @@
 #pragma once
 #include <FileSystem.h>
 #include <ui/pages/instance/DataPackPage.h>
+#include "lce/LCEInstance.h"
 #include "minecraft/MinecraftInstance.h"
 #include "ui/pages/BasePage.h"
 #include "ui/pages/BasePageProvider.h"
+#include "ui/pages/instance/LCEInstanceSettingsPage.h"
 #include "ui/pages/instance/InstanceSettingsPage.h"
 #include "ui/pages/instance/LogPage.h"
 #include "ui/pages/instance/ManagedPackPage.h"
@@ -28,6 +30,15 @@ class InstancePageProvider : protected QObject, public BasePageProvider {
     {
         QList<BasePage*> values;
         values.append(new LogPage(inst));
+        if (auto* lce = dynamic_cast<LCEInstance*>(inst)) {
+            values.append(new NotesPage(lce));
+            if (!lce->gameRoot().isEmpty())
+                values.append(new ScreenshotsPage(FS::PathCombine(lce->gameRoot(), "screenshots")));
+            values.append(new LCEInstanceSettingsPage(lce));
+            values.append(new OtherLogsPage("logs", tr("Other Logs"), "Other-Logs", lce));
+            return values;
+        }
+
         MinecraftInstance* onesix = dynamic_cast<MinecraftInstance*>(inst);
         values.append(new VersionPage(onesix));
         values.append(ManagedPackPage::createPage(onesix));

@@ -48,9 +48,27 @@ inline QString childValue(const QDomElement& element, const QString& childName, 
 
 bool NewsEntry::fromXmlElement(const QDomElement& element, NewsEntry* entry, [[maybe_unused]] QString* errorMsg)
 {
-    QString title = childValue(element, "title", tr("Untitled"));
+    QString title = childValue(element, "title", tr("Untitled")).trimmed();
     QString content = childValue(element, "content", tr("No content."));
-    QString link = childValue(element, "id");
+    QString link;
+    const QDomNodeList links = element.elementsByTagName("link");
+    for (int i = 0; i < links.count(); i++) {
+        const QDomElement linkElement = links.at(i).toElement();
+        const QString href = linkElement.attribute("href");
+        if (href.isEmpty()) {
+            continue;
+        }
+        if (link.isEmpty()) {
+            link = href;
+        }
+        if (linkElement.attribute("rel") == "alternate") {
+            link = href;
+            break;
+        }
+    }
+    if (link.isEmpty()) {
+        link = childValue(element, "id");
+    }
 
     entry->title = title;
     entry->content = content;

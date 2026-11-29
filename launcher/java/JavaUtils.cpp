@@ -156,7 +156,11 @@ JavaInstallPtr JavaUtils::GetDefaultJava()
 
 QStringList addJavasFromEnv(QList<QString> javas)
 {
-    auto env = QProcessEnvironment::systemEnvironment().value(QStringLiteral("%1_JAVA_PATHS").arg(BuildConfig.LAUNCHER_ENVNAME));
+    const auto systemEnvironment = QProcessEnvironment::systemEnvironment();
+    auto env = systemEnvironment.value(QStringLiteral("%1_JAVA_PATHS").arg(BuildConfig.LAUNCHER_ENVNAME));
+    if (env.isEmpty()) {
+        env = systemEnvironment.value("PINECONEMC_JAVA_PATHS");
+    }
 #if defined(Q_OS_WIN32)
     QList<QString> javaPaths = env.replace("\\", "/").split(QLatin1String(";"));
 

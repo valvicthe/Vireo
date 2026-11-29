@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 /*
- *  PineconeMC - Minecraft Launcher
+ *  Vireo - Minecraft Launcher
  *  Copyright (C) 2026 Octol1ttle <l1ttleofficial@outlook.com>
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -16,13 +16,13 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include "PineconeNetworkCheck.h"
+#include "VireoNetworkCheck.h"
 
 #include "Application.h"
 #include "net/HttpMetaCache.h"
 #include "settings/SettingsObject.h"
 
-PineconeNetworkCheck::PineconeNetworkCheck(QNetworkAccessManager* network)
+VireoNetworkCheck::VireoNetworkCheck(QNetworkAccessManager* network)
 {
     m_network = network;
 
@@ -36,7 +36,7 @@ PineconeNetworkCheck::PineconeNetworkCheck(QNetworkAccessManager* network)
     }
 }
 
-QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::metaUrls()
+QMap<VireoNetworkCheck::Result, QString> VireoNetworkCheck::metaUrls()
 {
     return {
         { Result::UsePrimary, "" },
@@ -45,7 +45,7 @@ QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::metaUrls()
     };
 }
 
-QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::fmlLibsUrls()
+QMap<VireoNetworkCheck::Result, QString> VireoNetworkCheck::fmlLibsUrls()
 {
     return {
         { Result::UsePrimary, "" },
@@ -54,16 +54,16 @@ QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::fmlLibsUrls()
     };
 }
 
-QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::newsUrls()
+QMap<VireoNetworkCheck::Result, QString> VireoNetworkCheck::newsUrls()
 {
     return {
         { Result::UsePrimary, "" },
-        { Result::UseNewFallback, "https://pineconemc.github.io/feed/feed.xml" },
-        { Result::UseOldFallback, "https://elyprismlauncher.github.io/feed/feed.xml" },
+        { Result::UseNewFallback, "https://github.com/valvicthe/Vireo/commits/develop.atom" },
+        { Result::UseOldFallback, "https://github.com/valvicthe/Vireo/commits/develop.atom" },
     };
 }
 
-QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::translationsUrls()
+QMap<VireoNetworkCheck::Result, QString> VireoNetworkCheck::translationsUrls()
 {
     return {
         { Result::UsePrimary, "" },
@@ -72,7 +72,7 @@ QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::translationsUr
     };
 }
 
-void PineconeNetworkCheck::launchRequest(const QUrl& url, Result ifSuccess)
+void VireoNetworkCheck::launchRequest(const QUrl& url, Result ifSuccess)
 {
     QNetworkRequest request(url);
     request.setTransferTimeout(std::chrono::seconds(3));
@@ -80,26 +80,26 @@ void PineconeNetworkCheck::launchRequest(const QUrl& url, Result ifSuccess)
     auto* reply = m_network->head(request);
     m_pendingRequests++;
 
-    qInfo() << "[PineconeNetworkCheck] Checking" << url;
+    qInfo() << "[VireoNetworkCheck] Checking" << url;
     connect(reply, &QNetworkReply::finished, this, [this, reply, ifSuccess] {
         m_pendingRequests--;
 
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-        qInfo() << "[PineconeNetworkCheck]" << reply->url() << "result:" << reply->error() << status;
+        qInfo() << "[VireoNetworkCheck]" << reply->url() << "result:" << reply->error() << status;
         if (reply->error() == QNetworkReply::NoError && status < 400 && ifSuccess < m_result) {
             m_result = ifSuccess;
         }
         reply->deleteLater();
 
         if (!m_finished && (m_pendingRequests == 0 || m_result == Result::UsePrimary)) {
-            qInfo() << "[PineconeNetworkCheck] Final result:" << m_result;
+            qInfo() << "[VireoNetworkCheck] Final result:" << m_result;
             finished();
             m_finished = true;
         }
     });
 }
 
-bool PineconeNetworkCheck::handleUrlOverride(const QString& overrideName, const QMap<Result, QString>& urlMap) const
+bool VireoNetworkCheck::handleUrlOverride(const QString& overrideName, const QMap<Result, QString>& urlMap) const
 {
     if (!urlMap.contains(m_result)) {
         return false;
@@ -116,20 +116,20 @@ bool PineconeNetworkCheck::handleUrlOverride(const QString& overrideName, const 
     }
 
     settings->set(overrideName, newOverride);
-    qInfo() << "[PineconeNetworkCheck] Updated setting" << overrideName << "to" << newOverride;
+    qInfo() << "[VireoNetworkCheck] Updated setting" << overrideName << "to" << newOverride;
     return true;
 }
 
-void PineconeNetworkCheck::finished()
+void VireoNetworkCheck::finished()
 {
-    if (!APPLICATION->settings()->get("PineconeAutoServers").toBool()) {
-        qInfo() << "[PineconeNetworkCheck] Automatic server switching is disabled";
+    if (!APPLICATION->settings()->get("VireoAutoServers").toBool()) {
+        qInfo() << "[VireoNetworkCheck] Automatic server switching is disabled";
         return;
     }
 
     if (handleUrlOverride("MetaURLOverride", metaUrls())) {
         if (!APPLICATION->metacache()->softEvict()) {
-            qWarning() << "[PineconeNetworkCheck] Could not evict metacache during automatic meta switch";
+            qWarning() << "[VireoNetworkCheck] Could not evict metacache during automatic meta switch";
         }
         APPLICATION->metacache()->SaveNow();
     }

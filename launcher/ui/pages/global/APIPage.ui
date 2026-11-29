@@ -39,9 +39,9 @@
       </property>
       <layout class="QVBoxLayout" name="verticalLayout">
        <item>
-        <widget class="QGroupBox" name="groupBox_pinecone">
+        <widget class="QGroupBox" name="groupBox_vireo">
          <property name="title">
-          <string>PineconeMC</string>
+          <string>Vireo</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_9">
           <item>
@@ -62,7 +62,7 @@
                </sizepolicy>
               </property>
               <property name="text">
-               <string>Set servers to pineconemc.ru</string>
+               <string>Set servers to default URLs</string>
               </property>
              </widget>
             </item>

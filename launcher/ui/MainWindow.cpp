@@ -1150,6 +1150,16 @@ void MainWindow::processURLs(QList<QUrl> urls)
 
         auto inst = APPLICATION->instances()->getInstanceById(dlg.selectedInstanceKey);
         auto minecraftInst = dynamic_cast<MinecraftInstance*>(inst);
+        if (!minecraftInst) {
+            QMessageBox::warning(this, tr("Unsupported resource"),
+                                 tr("This instance type cannot install Java Edition resources."));
+            continue;
+        }
+        if (inst->instanceType() == "LCE") {
+            QMessageBox::warning(this, tr("Unsupported resource"),
+                                 tr("Java Edition resources cannot be installed into Legacy Console Edition clients."));
+            continue;
+        }
 
         switch (type) {
             case ModPlatform::ResourceType::ResourcePack:
@@ -1540,7 +1550,7 @@ void MainWindow::on_actionExportInstanceMrPack_triggered()
 {
     if (m_selectedInstance) {
         auto instance = dynamic_cast<MinecraftInstance*>(m_selectedInstance);
-        if (instance != nullptr) {
+        if (instance != nullptr && instance->canExport()) {
             ExportPackDialog dlg(instance, this);
             dlg.exec();
         }
@@ -1551,7 +1561,7 @@ void MainWindow::on_actionExportInstanceFlamePack_triggered()
 {
     if (m_selectedInstance) {
         auto instance = dynamic_cast<MinecraftInstance*>(m_selectedInstance);
-        if (instance) {
+        if (instance && instance->canExport()) {
             if (auto cmp = instance->getPackProfile()->getComponent("net.minecraft");
                 cmp && cmp->getVersionFile() && cmp->getVersionFile()->type == "snapshot") {
                 QMessageBox msgBox(this);
@@ -1675,7 +1685,11 @@ void MainWindow::instanceChanged(const QModelIndex& current, [[maybe_unused]] co
         ui->actionLaunchInstance->setEnabled(m_selectedInstance->canLaunch());
 
         ui->actionKillInstance->setEnabled(m_selectedInstance->isRunning());
-        ui->actionExportInstance->setEnabled(m_selectedInstance->canExport());
+        const bool isLCE = m_selectedInstance->instanceType() == "LCE";
+        const bool canExportJavaPack = m_selectedInstance->canExport() && !isLCE;
+        ui->actionExportInstance->setEnabled(m_selectedInstance->canExport() || isLCE);
+        ui->actionExportInstanceMrPack->setEnabled(canExportJavaPack);
+        ui->actionExportInstanceFlamePack->setEnabled(canExportJavaPack);
         renameButton->setText(m_selectedInstance->name());
         m_statusLeft->setText(m_selectedInstance->getStatusbarDescription());
         updateStatusCenter();

@@ -72,6 +72,16 @@ void LaunchController::executeTask()
         return;
     }
 
+    if (m_instance->instanceType() == "LCE") {
+        m_actualLaunchMode = LaunchMode::Offline;
+        m_session = std::make_shared<AuthSession>();
+        m_session->launchMode = LaunchMode::Offline;
+        m_session->user_type = "offline";
+        m_session->MakeOffline(m_instance->settings()->get("LCEUsername").toString());
+        launchInstance();
+        return;
+    }
+
     if (!JavaCommon::checkJVMArgs(m_instance->settings()->get("JvmArgs").toString(), m_parentWidget)) {
         emitFailed(tr("Invalid Java arguments specified. Please fix this first."));
         return;

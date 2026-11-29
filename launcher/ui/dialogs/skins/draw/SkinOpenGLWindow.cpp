@@ -332,9 +332,12 @@ void SkinOpenGLWindow::setElytraVisible(bool visible)
 
 bool SkinOpenGLWindow::hasOpenGL()
 {
-    if (!QProcessEnvironment::systemEnvironment()
-             .value(QStringLiteral("%1_DISABLE_GLVULKAN").arg(BuildConfig.LAUNCHER_ENVNAME))
-             .isEmpty()) {
+    const auto environment = QProcessEnvironment::systemEnvironment();
+    auto disableOpenGL = environment.value(QStringLiteral("%1_DISABLE_GLVULKAN").arg(BuildConfig.LAUNCHER_ENVNAME));
+    if (disableOpenGL.isEmpty()) {
+        disableOpenGL = environment.value("PINECONEMC_DISABLE_GLVULKAN");
+    }
+    if (!disableOpenGL.isEmpty()) {
         return false;
     }
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 /*
- *  PineconeMC - Minecraft Launcher
+ *  Vireo - Minecraft Launcher
  *  Copyright (C) 2026 Octol1ttle <l1ttleofficial@outlook.com>
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -20,15 +20,15 @@
 
 #include <QNetworkAccessManager>
 
-class PineconeNetworkCheck : public QObject {
+class VireoNetworkCheck : public QObject {
     Q_OBJECT
 
    public:
     enum class Result : std::uint8_t { UsePrimary, UseNewFallback, UseOldFallback, Offline };
     Q_ENUM(Result)
 
-    explicit PineconeNetworkCheck(QNetworkAccessManager* network);
-    ~PineconeNetworkCheck() override = default;
+    explicit VireoNetworkCheck(QNetworkAccessManager* network);
+    ~VireoNetworkCheck() override = default;
 
     static QMap<Result, QString> metaUrls();
     static QMap<Result, QString> fmlLibsUrls();

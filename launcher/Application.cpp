@@ -124,7 +124,7 @@
 #include <DesktopServices.h>
 #include <FileSystem.h>
 #include <LocalPeer.h>
-#include <PineconeNetworkCheck.h>
+#include <VireoNetworkCheck.h>
 
 #include <stdlib.h>
 #include "SysInfo.h"
@@ -884,7 +884,7 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
             resetIfInvalid(m_settings->registerSetting("LegacyFMLLibsURLOverride", "").get());
         }
 
-        m_settings->registerSetting("PineconeAutoServers", true);
+        m_settings->registerSetting({ "VireoAutoServers", "PineconeAutoServers" }, true);
 
         m_settings->registerSetting("MetaRefreshOnLaunch", true);
         m_settings->registerSetting("CloseAfterLaunch", false);
@@ -1039,8 +1039,8 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
         qInfo() << "<> Translations loaded.";
     }
 
-    m_pineconeNetworkCheck = std::make_unique<PineconeNetworkCheck>(m_network.get());
-    connect(m_pineconeNetworkCheck.get(), &PineconeNetworkCheck::shouldReloadNews, this, &Application::shouldReloadNews);
+    m_vireoNetworkCheck = std::make_unique<VireoNetworkCheck>(m_network.get());
+    connect(m_vireoNetworkCheck.get(), &VireoNetworkCheck::shouldReloadNews, this, &Application::shouldReloadNews);
 
     // FIXME: what to do with these?
     m_profilers.insert("jprofiler", std::shared_ptr<BaseProfilerFactory>(new JProfilerFactory()));
