@@ -18,14 +18,6 @@ runs:
   using: composite
 
   steps:
-    # NOTE: Installed on MinGW as well for SignTool
-    - name: Enter VS Developer shell
-      if: ${{ runner.os == 'Windows' && runner.arch != 'ARM64' }}
-      uses: ilammy/msvc-dev-cmd@v1
-      with:
-        arch: ${{ inputs.vcvars-arch }}
-        vsversion: 2022
-
     - name: Setup Java (MSVC)
       uses: actions/setup-java@v5
       with:

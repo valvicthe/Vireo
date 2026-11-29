@@ -80,3 +80,12 @@ runs:
         arch: ${{ inputs.qt-architecture }}
         modules: qtimageformats qtnetworkauth
         cache: ${{ inputs.build-type == 'Debug' }}
+
+    # Keep Qt's Python-based installer on the host architecture before configuring
+    # the cross-compilation environment.
+    - name: Enter VS Developer shell
+      if: ${{ runner.os == 'Windows' && runner.arch != 'ARM64' }}
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: ${{ inputs.vcvars-arch }}
+        vsversion: 2022
